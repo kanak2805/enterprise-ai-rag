@@ -1,307 +1,407 @@
-🧠 Production RAG Application — Ask My Docs
+# 🧠 Enterprise AI RAG Application — Ask My Docs
 
-A production-grade Retrieval-Augmented Generation (RAG) system for domain-specific question answering over internal enterprise documents such as:
+A **production-grade Retrieval-Augmented Generation (RAG)** system that enables accurate question answering over enterprise knowledge sources such as product documentation, client proposals, support tickets, and internal knowledge bases.
 
-📄 Product documentation
-📑 Client proposals
-🧾 Support tickets
-📊 Internal knowledge bases
+The project demonstrates a complete production-ready RAG architecture featuring **hybrid retrieval**, **cross-encoder reranking**, **citation enforcement**, **evaluation with RAGAS**, **observability**, and **CI/CD quality gates**.
 
-The system is designed for accuracy, traceability, and production reliability, combining hybrid retrieval, reranking, citation enforcement, and CI-gated evaluation pipelines.
+---
 
-🚀 Core Capabilities
-🔎 1. Hybrid Retrieval System (BM25 + Vector Search)
+## ✨ Features
 
-The system uses a two-stage retrieval mechanism:
+* 🔎 Hybrid Retrieval (BM25 + Vector Search)
+* 🎯 Cross-Encoder Reranking
+* 📚 Citation-Enforced Responses
+* 🤖 FastAPI Backend
+* 🖥️ Streamlit Chat Interface
+* 📊 RAGAS Evaluation Pipeline
+* 📈 Observability Dashboard
+* ⚡ Latency & Cost Tracking
+* 🧪 CI-Gated Quality Checks
+* 📄 Modular Enterprise Architecture
 
-BM25 keyword-based search → lexical matching
-Vector search → semantic similarity
-hybrid_search.py combines both results
+---
 
-✔ Ensures high recall + semantic understanding
-✔ Handles both keyword-heavy and contextual queries
+# 🏗️ Architecture
 
-🎯 2. Cross-Encoder Reranking
+```text
+                        User Query
+                            │
+                            ▼
+              Hybrid Retrieval (BM25 + Vector)
+                            │
+                            ▼
+                 Cross-Encoder Reranker
+                            │
+                            ▼
+                  Top Relevant Chunks
+                            │
+                            ▼
+                  Prompt Construction
+                            │
+                            ▼
+                    Large Language Model
+                            │
+                            ▼
+                 Citation Enforcement Layer
+                            │
+                            ▼
+                  Final Grounded Response
+```
 
-After initial retrieval:
+---
 
-Retrieved documents are passed through a cross-encoder reranker
-Implemented in reranker.py
-Reorders results based on true semantic relevance
+# 📂 Project Structure
 
-✔ Improves precision of final context
-✔ Reduces noise from retrieval stage
-
-📚 3. Citation-Enforced RAG (No Hallucination Design)
-
-Located in:
-
-rag/rag_chat.py
-rag/citations.py
-rag/prompt.py
-
-Features:
-
-Every answer is grounded in retrieved chunks
-Each response includes source citations
-Prompt explicitly enforces:
-No unsupported claims
-Context-only answering
-
-✔ Prevents hallucination
-✔ Ensures traceability of answers
-
-📦 4. Document Ingestion Pipeline
-
-Located in:
-
-services/ingestion/
-
-Modules:
-
-loader.py → Loads raw documents (PDF/text/support logs)
-chunker.py → Splits documents into optimized chunks
-embeddings.py → Generates vector embeddings
-pipeline.py → Orchestrates full ingestion flow
-
-✔ Converts raw enterprise data into searchable knowledge base
-
-🤖 5. RAG Chat Engine
-
-Located in:
-
-services/rag/rag_chat.py
-
-Responsibilities:
-
-Accept user query
-Run hybrid retrieval
-Apply reranking
-Build context window
-Generate final LLM response
-Attach citations
-
-✔ Core intelligence layer of system
-
-📊 6. Evaluation System (RAGAS-Based)
-
-Located in:
-
-services/evaluation/
-
-Includes:
-
-ragas_eval.py → Main evaluation runner
-dataset.py → Ground truth dataset loader
-eval_gate.py → CI evaluation logic
-quality_gate.py → Performance threshold enforcement
-cache.py → Cached evaluation results
-Evaluation Metrics:
-✅ Faithfulness (hallucination detection)
-✅ Answer Relevancy
-✅ Context Precision
-✅ Context Recall
-
-✔ Ensures measurable RAG quality
-✔ Enables regression detection
-
-⚙️ 7. CI-Gated Evaluation Pipeline
-
-Located in:
-
-.github/workflows/
-
-On every push:
-
-Runs full RAG evaluation
-Computes RAGAS metrics
-Checks quality thresholds
-Blocks merge if performance drops
-
-✔ Prevents regression
-✔ Ensures production stability
-
-🌐 8. API Layer
-
-Located in:
-
-app/api/
-
-routes.py → API endpoints
-main.py → FastAPI/entry service
-
-Endpoints typically include:
-
-/chat → Ask questions
-/retrieve → Debug retrieval
-/health → System status
-🧠 9. Application Core
-
-Located in:
-
-app/
-
-main.py → App entry point
-chatbot.py → Chat orchestration layer
-database.py → Metadata + persistence layer
-rag.db → Local structured storage
-🖥️ 10. Frontend (Streamlit UI)
-
-Located in:
-
-frontend/streamlit_app.py
-
-Features:
-
-Interactive chat interface
-Real-time RAG responses
-Citation display
-Debug-friendly UI
-
-✔ Simple interface for testing RAG pipeline
-
-🔍 11. Retrieval Engine (Core Search Layer)
-
-Located in:
-
-services/retrieval/
-
-Modules:
-
-bm25.py → Keyword search engine
-vector_search.py → Embedding-based retrieval
-hybrid_search.py → Fusion of BM25 + vector search
-reranker.py → Cross-encoder reranking
-
-✔ Core search intelligence layer
-
-🏗️ System Architecture
-User Query
-   ↓
-Hybrid Retrieval (BM25 + Vector Search)
-   ↓
-Cross-Encoder Reranking
-   ↓
-Top-K Relevant Chunks
-   ↓
-RAG Prompt Builder
-   ↓
-LLM Generation
-   ↓
-Citation Enforcement Layer
-   ↓
-Final Answer (API / UI)
-📁 Project Structure
+```text
 enterprise-ai-rag/
 │
 ├── app/
 │   ├── api/
-│   │   ├── routes.py
-│   │   └── __init__.py
-│   │
+│   ├── services/
+│   │   ├── ingestion/
+│   │   ├── retrieval/
+│   │   ├── rag/
+│   │   ├── evaluation/
+│   │   └── observability/
 │   ├── chatbot.py
 │   ├── database.py
-│   ├── main.py
-│   └── rag.db
-│
-├── services/
-│   ├── ingestion/
-│   │   ├── loader.py
-│   │   ├── chunker.py
-│   │   ├── embeddings.py
-│   │   └── pipeline.py
-│   │
-│   ├── rag/
-│   │   ├── rag_chat.py
-│   │   ├── prompt.py
-│   │   └── citations.py
-│   │
-│   ├── retrieval/
-│   │   ├── bm25.py
-│   │   ├── vector_search.py
-│   │   ├── hybrid_search.py
-│   │   └── reranker.py
-│   │
-│   └── evaluation/
-│       ├── ragas_eval.py
-│       ├── dataset.py
-│       ├── eval_gate.py
-│       ├── quality_gate.py
-│       └── cache.py
+│   └── main.py
 │
 ├── frontend/
 │   ├── streamlit_app.py
-│   └── style.css
+│   └── pages/
 │
 ├── data/
 │   ├── raw_docs/
-│   ├── processed/
+│   ├── evaluation/
+│   └── vector_db/
+│
+├── monitoring/
+│   ├── docker-compose.yml
+│   └── prometheus.yml
 │
 ├── scripts/
 ├── tests/
 ├── .github/workflows/
-├── .env
+├── requirements.txt
 └── README.md
-⚙️ Installation
+```
+
+---
+
+# 🚀 Core Components
+
+## 1. Hybrid Retrieval
+
+The retrieval pipeline combines:
+
+* BM25 keyword search
+* Dense vector similarity search
+* Hybrid score fusion
+
+### Benefits
+
+* High recall
+* Better semantic understanding
+* Improved retrieval accuracy
+
+---
+
+## 2. Cross-Encoder Reranking
+
+Retrieved documents are reranked using a Cross Encoder model before being sent to the LLM.
+
+Benefits:
+
+* Higher precision
+* Better context quality
+* Reduced retrieval noise
+
+---
+
+## 3. Citation-Enforced Generation
+
+The generation layer only answers using retrieved context.
+
+Features include:
+
+* Source citations
+* Grounded responses
+* Hallucination prevention
+* Context-only prompting
+
+---
+
+## 4. Document Ingestion Pipeline
+
+The ingestion service converts enterprise documents into searchable embeddings.
+
+Pipeline:
+
+```
+Raw Documents
+      │
+      ▼
+Document Loader
+      │
+      ▼
+Chunking
+      │
+      ▼
+Embedding Generation
+      │
+      ▼
+Vector Database
+```
+
+Supported modules:
+
+* Document Loader
+* Chunking
+* Embedding Generation
+* Index Builder
+
+---
+
+## 5. RAG Chat Engine
+
+The chat engine performs:
+
+1. Query processing
+2. Hybrid retrieval
+3. Cross-encoder reranking
+4. Prompt generation
+5. LLM response generation
+6. Citation attachment
+
+---
+
+## 6. Evaluation Pipeline
+
+Evaluation is implemented using **RAGAS**.
+
+Metrics include:
+
+* Faithfulness
+* Answer Relevancy
+* Context Precision
+* Context Recall
+
+The evaluation pipeline enables continuous quality measurement and regression detection.
+
+---
+
+## 7. Observability
+
+The project includes production-focused observability.
+
+Tracked metrics include:
+
+* Request latency (P50, P95, P99)
+* Cost per request
+* Citation coverage
+* Failure rate
+* Request count
+
+Monitoring components:
+
+* Prometheus metrics
+* Dashboard endpoints
+* Logging middleware
+
+---
+
+## 8. Continuous Integration
+
+GitHub Actions automatically performs:
+
+* Unit testing
+* Retrieval validation
+* RAG evaluation
+* Quality gate checks
+
+The build fails automatically if evaluation metrics fall below configured thresholds.
+
+---
+
+# 🛠️ Technology Stack
+
+| Category       | Technologies          |
+| -------------- | --------------------- |
+| Language       | Python                |
+| API            | FastAPI               |
+| UI             | Streamlit             |
+| Vector Search  | ChromaDB / FAISS      |
+| Keyword Search | BM25                  |
+| Embeddings     | Sentence Transformers |
+| Reranking      | Cross Encoder         |
+| LLM            | OpenAI API            |
+| Evaluation     | RAGAS                 |
+| Monitoring     | Prometheus            |
+| CI/CD          | GitHub Actions        |
+
+---
+
+# ⚙️ Installation
+
+Clone the repository:
+
+```bash
 git clone https://github.com/<your-username>/enterprise-ai-rag.git
 cd enterprise-ai-rag
+```
+
+Create a virtual environment:
+
+```bash
 python -m venv venv
+```
+
+Activate it:
+
+### macOS / Linux
+
+```bash
 source venv/bin/activate
+```
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
-▶️ Running the Project
-Start Backend
-python app/main.py
-Start UI
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file.
+
+Example:
+
+```env
+OPENAI_API_KEY=your_api_key
+CHROMA_DB_PATH=data/vector_db
+```
+
+---
+
+# ▶️ Build the Vector Index
+
+```bash
+python scripts/build_index.py
+```
+
+---
+
+# ▶️ Run the Backend
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend:
+
+```
+http://localhost:8000
+```
+
+---
+
+# ▶️ Run the Frontend
+
+```bash
 streamlit run frontend/streamlit_app.py
-🧪 Run Evaluation
-python services/evaluation/ragas_eval.py
-📊 CI Quality Gates
+```
 
-Every push triggers:
+Frontend:
 
-Retrieval evaluation
-RAGAS scoring
-Quality threshold validation
-Build pass/fail decision
-🧠 Key Design Principles
-📌 Grounded responses only (no hallucination)
-📌 Hybrid retrieval for maximum accuracy
-📌 Reranking for semantic precision
-📌 Evaluation-driven development
-📌 CI-enforced quality control
-🧰 Tech Stack
-Python
-FAISS / Vector DB
-BM25 (Rank-BM25)
-Sentence Transformers
-Cross Encoders
-OpenAI / LLM APIs
-RAGAS
-FastAPI
-Streamlit
-GitHub Actions
-🚀 Outcome
+```
+http://localhost:8501
+```
 
-This system is a production-ready enterprise RAG pipeline that ensures:
+---
 
-✔ Accurate retrieval
-✔ High-quality answers
-✔ Evaluation-driven improvements
-✔ CI-enforced reliability
-✔ Fully traceable responses
+# 🧪 Run Tests
 
-👨‍💻 Author
+```bash
+pytest
+```
 
-Kanak K
-AI Engineer — RAG Systems, LLM Applications, Production AI Pipelines
+---
 
-🏁 Final Note
+# 📊 Run Evaluation
 
-This project is built as a real production RAG system, not a prototype:
+```bash
+python app/services/evaluation/ragas_eval.py
+```
 
-Hybrid retrieval architecture
-Reranking layer
-Evaluation pipeline (RAGAS)
-CI quality gates
-Full API + UI separation
-Enterprise-grade modular design
+---
+
+# 📈 Observability Dashboard
+
+The observability module tracks:
+
+* P50 latency
+* P95 latency
+* P99 latency
+* Average response time
+* Cost per request
+* Citation coverage
+* Failure rate
+
+These metrics are exposed for Prometheus monitoring.
+
+---
+
+# 🎯 Design Principles
+
+* Grounded generation only
+* Hybrid retrieval architecture
+* Citation-first responses
+* Evaluation-driven development
+* Production-ready observability
+* Modular codebase
+* CI-enforced quality
+
+---
+
+# 🚀 Future Improvements
+
+* Redis caching
+* Kubernetes deployment
+* Docker Compose production setup
+* Authentication & RBAC
+* Multi-document collections
+* Multi-tenant support
+* LangSmith tracing
+* Grafana dashboards
+
+---
+
+# 👨‍💻 Author
+
+**Kanak K**
+
+AI Engineer
+
+Specializing in:
+
+* Retrieval-Augmented Generation (RAG)
+* Large Language Models
+* Production AI Systems
+* FastAPI
+* Enterprise Search
+* MLOps & Observability
+
+---
+
+# 📄 License
+
+This project is intended for educational and portfolio purposes.
