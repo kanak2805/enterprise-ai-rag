@@ -1,0 +1,213 @@
+/* =====================================================
+   ASK MY DOCS - MINIMAL LIGHT THEME
+===================================================== */
+
+/* APP */
+
+.stApp {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* MAIN CONTENT */
+
+.block-container {
+    max-width: 900px;
+    margin: auto;
+    padding-top: 2rem;
+    padding-bottom: 120px;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+}
+
+[data-testid="stSidebar"] * {
+    color: #0f172a !important;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #64748b;
+}
+
+/* CHAT MESSAGES */
+
+[data-testid="stChatMessage"] {
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* USER MESSAGE */
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background-color: #dbeafe;
+}
+
+/* ASSISTANT MESSAGE */
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) {
+    background-color: #ffffff;
+}
+
+/* CHAT TEXT */
+
+[data-testid="stChatMessage"] * {
+    color: #0f172a !important;
+}
+
+/* BUTTONS */
+
+/* BUTTONS */
+
+.stButton button,
+.stDownloadButton button {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    width: 100%;
+    font-weight: 600 !important;
+}
+
+/* Force all inner text/icons white */
+
+.stButton button *,
+.stDownloadButton button * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Hover */
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+
+.stButton button:hover *,
+.stDownloadButton button:hover * {
+    color: #ffffff !important;
+}
+
+/* .stButton button {
+    background-color: #2563eb;
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.stButton button:hover {
+    background-color: #1d4ed8;
+}
+
+/* DOWNLOAD BUTTON */
+
+.stDownloadButton button {
+    background-color: #2563eb !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    width: 100%;
+}
+
+.stDownloadButton button:hover {
+    background-color: #1d4ed8 !important;
+} */
+
+/* SOURCE CARDS */
+
+.source-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+/* EXPANDERS */
+
+[data-testid="stExpander"] {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+}
+
+[data-testid="stExpander"] * {
+    color: #0f172a !important;
+}
+
+/* INPUT */
+
+[data-testid="stChatInput"] {
+    position: relative;
+}
+
+/* METRICS */
+
+div[data-testid="metric-container"] {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* ALERTS */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* LINKS */
+
+a {
+    color: #2563eb !important;
+}
+
+/* CODE BLOCKS */
+
+pre {
+    border-radius: 10px;
+}
+
+code {
+    border-radius: 6px;
+}
+

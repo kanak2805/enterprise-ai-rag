@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What are electrode dimensions?",
+    "ground_truth": "Electrode dimensions include diameter and length."
+  },
+  {
+    "question": "How often are initial tests conducted?",
+    "ground_truth": "Initial tests are conducted once per year."
+  },
+  {
+    "question": "What is a batch?",
+    "ground_truth": "A batch is a lot of covered electrodes manufactured in a day."
+  }
+]

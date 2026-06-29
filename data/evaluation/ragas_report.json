@@ -1,0 +1,9 @@
+{
+  "metrics": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9144765456956092,
+    "context_precision": 0.9999999999222222,
+    "context_recall": 1.0
+  },
+  "dataset_size": 3
+}

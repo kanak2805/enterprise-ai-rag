@@ -1,0 +1,90 @@
+{
+  "f274b1004c45f43c7191556e65f866de": {
+    "question": "What are electrode dimensions?",
+    "answer": "The dimensions of electrodes include:\n\na) Diameter: Maximum and minimum diameter of each coil of the wires should be recorded every half an hour.\n\nb) Length: Minimum and maximum length shall be recorded every half an hour.\n\nc) Bare length of electrodes: Sample tests to determine robustness, resistance to withstand normal conditions of handling and use, and ability to burn or fire evenly should be carried out every hour.",
+    "sources": [
+      {
+        "text": "8.1.3  IS 814 S 1 Each \nconsignment \n-do- \n3. Coating \ningredients \nAs per company \nstandard \nS 1 -do- In case accompanied \nwith manufacturer\u2019s test \ncertificate,no further \ntesting is required. \n7. Dimensions      \n a)Diameter 7.1  IS 814 R 1 Every half an \nhour \nMaximum, minimum \ndiameter of each coil of \nthe Wires should be \nrecorded. \n b) Length 7.1 -do- -do- R 1 Every half an \nhour. \nMinimum and maximum \nlength shall be recorded. \n c) Bare \nlength of \nelectrodes \n7.2.1 \n&7.2.2",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 6
+      },
+      {
+        "text": "2. Sampling Guidelines   \na) Raw material : The core wire used for the manufacture of electrodes \nshall conform to IS 2879 \nb) Grouping Guidelines : NA \nc) Sample Size : 2 cartons for each size / Variety    \n3. List of Test Equipment : Please refer Annex \u2013 A \n4. Scheme of Inspection and \nTesting \n: Please refer Annex \u2013 B \n5. Possible tests in a day  : Dimension ( Cl 7.1 ), Bare Length of Electrode ( Cl 7.21 & \n7.2.2 ), Concentricity of Flux covering with core wire ( Cl",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 1
+      },
+      {
+        "text": "Minimum and maximum \nlength shall be recorded. \n c) Bare \nlength of \nelectrodes \n7.2.1 \n&7.2.2  \n-do- R 1 of each \ntype & \nsize \nEvery hour Sample tests to determine \nrobustness, resistance to \nwithstand normal \nconditions of handling and \nuse and ability to burn or \nfire evenly should be \ncarried out by the \nInspecting officer during his \nvisit.",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 6
+      },
+      {
+        "text": "production of a type of electrodes after stoppage of production for more than six months is \nrestarted, the periodic check  test shall be conducted. The electrodes manufactured thereof \nshall be dispatched only after conformity of test results. \n \n 5.4 In case any size of electrodes fails to satisfy periodic check test, two further test \nspecimens shall be prepared using electrode s drawn from the counter samples (electrodes",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 5
+      },
+      {
+        "text": "license shall be printed on the body of the container and on any other packaging unit  \nprovided that the unit thus marked conforms to the requirement of the specification . Where \npaper packing cases or wrappers are used the Standard  Mark shall be applied in such a \nmanner that it cannot be misused. \n \n3.1 Packing and Marking shall be done as per the provisions of IS 814. In addition, details of \nBIS Certification i.e. BIS Licence Number CM/L \u2014and BIS website shall be marked  on the",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 4
+      }
+    ]
+  },
+  "ebe0184f608055acf9b366631bbbe49a": {
+    "question": "How often are initial tests conducted?",
+    "answer": "Initial tests are conducted once a year on each type (classification) of electrodes manufactured during one operative year.",
+    "sources": [
+      {
+        "text": "should be marked with Standard Mark. \n \n5.2 INITIAL TESTS : The initial tests shall be carried out once in a year on each type \n(classification) of electrodes manufactured during one operative year.",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 4
+      },
+      {
+        "text": "PM/ IS 814/ 2/ Aug 2020 \n5.2.1 Whenever there is a change in basic material or production condition, the initial tests \nshall be carried out before the production is marked.  \n \n5.3 PERIODIC CHECK TESTS: The periodic check test shall be carried out once in a month \non each type (classification) of electrodes manufactured during the month. When the \nproduction of a type of electrodes after stoppage of production for more than six months is",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 5
+      },
+      {
+        "text": "production of a type of electrodes after stoppage of production for more than six months is \nrestarted, the periodic check  test shall be conducted. The electrodes manufactured thereof \nshall be dispatched only after conformity of test results. \n \n 5.4 In case any size of electrodes fails to satisfy periodic check test, two further test \nspecimens shall be prepared using electrode s drawn from the counter samples (electrodes",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 5
+      },
+      {
+        "text": "recognized by the Bureau or Government laboratories empaneled by the Bureau. \n \nNote-2: Levels of control given in column 3 are only recommendatory in nature. The manufacturer \nmay define the control unit/batch/lot and submit his own levels of control in column 3 with proper \njustification for approval by B.O. Head",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 8
+      }
+    ]
+  },
+  "a60dc769cb421cccd10b406294281360": {
+    "question": "What is a batch?",
+    "answer": "A batch is defined as a lot of covered electrodes manufactured in a day on each extruder of one size, classification produced from coating identified by a dry mix or more than one dry mix of controlled chemical composition and core wire identified by a heat number of controlled chemical composition.",
+    "sources": [
+      {
+        "text": "4.  CONTROL UNIT/BATCH \u2013 For the purpose of this scheme a batch is defined as a \nlot of covered electrodes manufactured in a day on each extruder of one size, classification \nproduced from coating identified by a dry mix or more than one dry mix of controlled \nchemical composition and core wire identified by a heat number of controlled chemical \ncomposition \n \n4.1 TEST PAD: Weld pad for checking electrode properties shall prepared as recommended \nin Annex-F, G & H of IS 814:2004.",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 4
+      },
+      {
+        "text": "BIS Certification i.e. BIS Licence Number CM/L \u2014and BIS website shall be marked  on the \npackaging unit as follows \u201cFor details of BIS certification please visit www.bis.gov.in\u201d \n \n3.2 Note 2: If the licensee wants  to mention any other information which is not related to IS \nspecification, he should preferably use separate label or demarcation for the same \n \n4.  CONTROL UNIT/BATCH \u2013 For the purpose of this scheme a batch is defined as a",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 4
+      },
+      {
+        "text": "8.5 -do- -do- One \nbatch of \nelectrode\ns \nEach batch Pl See 5.5 of SIT \n8.6 Additional \ntests \n8.6 -do- -do- Subject to agreement with the manufacturer. The \npurchaser may request for additional tests to be made or \ncertification to be provided for each batch of electrodes \nsupplied. If so, the tests and batch definition shall be \nagreed between the purchaser and the manufacturer. \n11 Packing and \nstorage \n11 -do- -do- One \ncarton of \neach size \nOnce in a shift",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 8
+      },
+      {
+        "text": "PM/ IS 814/ 2/ Aug 2020 \n5.2.1 Whenever there is a change in basic material or production condition, the initial tests \nshall be carried out before the production is marked.  \n \n5.3 PERIODIC CHECK TESTS: The periodic check test shall be carried out once in a month \non each type (classification) of electrodes manufactured during the month. When the \nproduction of a type of electrodes after stoppage of production for more than six months is",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 5
+      },
+      {
+        "text": "11 Packing and \nstorage \n11 -do- -do- One \ncarton of \neach size \nOnce in a shift  \n13 Marking 13 -do- -do- -do- Each carton Pl see 3 of SIT \n \nNote-1: Whether test equipment is required or sub -contracting is permitted in column 2 shall be \ndecided by the  Bureau and shall be mandatory. Sub -contracting is permitted to a laboratory \nrecognized by the Bureau or Government laboratories empaneled by the Bureau.",
+        "source": "data/raw_docs/Product_Guide.pdf",
+        "page": 8
+      }
+    ]
+  }
+}

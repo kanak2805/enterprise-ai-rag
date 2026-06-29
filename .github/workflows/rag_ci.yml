@@ -1,0 +1,67 @@
+name: RAG Evaluation
+
+on:
+
+  push:
+    branches:
+      - main
+      - master
+
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+
+  evaluate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Checkout repo
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      # Install dependencies
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Create env file
+      - name: Create Environment Variables
+        run: |
+          echo "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" >> .env
+
+      # Run RAGAS
+      - name: Run RAGAS Evaluation
+        run: |
+          PYTHONPATH=. python app/services/evaluation/ragas_eval.py
+
+      # Quality Gate
+      - name: Run Quality Gate
+        run: |
+          PYTHONPATH=. python app/services/evaluation/quality_gate.py
+
+      # Upload RAGAS Report
+      - name: Upload RAGAS Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ragas-report
+          path: data/evaluation/ragas_report.json
+
+      # Upload Cache
+      - name: Upload Evaluation Cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: ragas-cache
+          path: data/evaluation/cache.json
